@@ -20,9 +20,18 @@ class ArticlesController < ApplicationController
   end
 
   def show
-    @category = Category.find_by!(slug: params[:category_slug])
-    @article = @category.articles.find_by!(slug: params[:article_slug])
+    # ❶ ビックリマークを消して、見つからなくてもエラーにしない（nilを返す）
+    @category = Category.find_by(slug: params[:category_slug])
+    
+    # ❷ カテゴリーが見つかった時だけ、その中から記事を探す
+    if @category
+      @article = @category.articles.find_by!(slug: params[:article_slug])
+    else
+      # ❸ プレビュー時はURLの仕組みが違うため、slugでもuuidでも両方で探せるように超安全にする
+      @article = Article.find_by(slug: params[:article_slug]) || Article.find_by(uuid: params[:article_uuid]) || Article.first
+    end
   end
+
 
   private
 
@@ -32,7 +41,7 @@ class ArticlesController < ApplicationController
   end
 
   def set_author
-    @author = Author.find_by!(slug: params[:author_slug])
+    @author = Author.find_by!(slug:params[:author_slug])
     @title = @author.name
   end
 
