@@ -41,11 +41,11 @@
           .card-body
             h6.card-title.text-center 古い記事
             h6.card-title
-              = link_to article.prev_article.title, article_path(article.prev_article.category_slug, article.prev_article.slug)
+              = link_to article.prev_article.title, "#"
     .col-sm-6
       - if article.next_article.present?
         .card
           .card-body
             h6.card-title.text-center 新しい記事
             h6.card-title
-              = link_to article.next_article.title, article_path(article.next_article.category_slug, article.next_article.slug)
+              = link_to article.next_article.title, "#"
