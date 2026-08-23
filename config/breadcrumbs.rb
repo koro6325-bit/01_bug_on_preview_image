@@ -24,7 +24,7 @@
 # this file (`config/breadcrumbs.rb`).
 
 crumb :admin_dashboard do
-  link '<i class="fa fa-dashboard"></i> Home'.html_safe, admin_dashboard_path
+  link 'Home', admin_dashboard_path
 end
 
 crumb :edit_admin_site do
@@ -90,4 +90,16 @@ end
 crumb :edit_admin_article do |article|
   link '記事編集', edit_admin_article_path(article.uuid)
   parent :admin_articles
+end
+
+# タグ一覧
+crumb :admin_tags do
+  link 'タグ', admin_tags_path # 表記を他のサイドメニュー（記事、カテゴリー）に合わせて「タグ」に統一
+  parent :admin_dashboard
+end
+
+# タグ編集
+crumb :edit_admin_tag do |tag|
+  link 'タグ編集', edit_admin_tag_path(tag)
+  parent :admin_tags
 end

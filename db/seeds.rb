@@ -5,3 +5,9 @@
 #
 #   cities = City.create([{ name: 'Chicago' }, { name: 'Copenhagen' }])
 #   Mayor.create(name: 'Emanuel', city: cities.first)
+
+Site.create!(
+  name: 'サイト名',
+  subtitle: 'サブタイトル',
+  description: '説明文'
+)
